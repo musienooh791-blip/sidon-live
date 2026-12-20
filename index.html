@@ -3,104 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidon Capital · Live</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Sidon Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b1f45;--mute:#4e5f7f;--up:#137a3c;--down:#b3261e}
-*{box-sizing:border-box;margin:0;min-width:0}
-body{color:var(--ink);font:17px/1.55 'Figtree',Arial,sans-serif;background:#fff}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,48px);z-index:2}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}
-.brand svg{width:34px;height:34px}
-header a.back{color:var(--ink);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(11,31,69,.35)}
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;overflow:hidden;
-  background:linear-gradient(180deg,#f3eee6 0%,#f6dcc0 45%,#f2b98a 80%,#e9a47c 100%)}
-.cmp{position:absolute;left:50%;top:50%;width:min(92vh,92vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;opacity:.17;pointer-events:none}
-.cmp .r{fill:none;stroke:#0b1f45;stroke-width:1.2}.cmp .r.t{stroke-width:.5}
-.cmp .tk line{stroke:#0b1f45;stroke-width:.8}
-.cmp .lb text{fill:#0b1f45;font:600 11px Figtree,Arial,sans-serif;text-anchor:middle}
-.cmp .st{fill:rgba(11,31,69,.12);stroke:#0b1f45;stroke-width:.8}.cmp .st2{fill:none;stroke:#0b1f45;stroke-width:.5}
-.cmp .n{fill:#0b1f45}.cmp .s{fill:none;stroke:#0b1f45;stroke-width:.9}.cmp .pin{fill:#fff;stroke:#0b1f45}
-.cmp .dial{transform-origin:100px 100px;animation:spin 90s linear infinite}
-.cmp .ndl{transform-origin:100px 100px;animation:sway 9s ease-in-out infinite}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;position:relative;
+  font-family:'Figtree',Arial,sans-serif;color:#0b1f45;background:linear-gradient(180deg,#f3eee6 0%,#f6dcc0 45%,#f2b98a 80%,#e9a47c 100%)}
+svg{position:absolute;left:50%;top:50%;width:min(92vh,92vw);transform:translate(-50%,-50%);z-index:-1;opacity:.17;fill:none;stroke:#0b1f45;stroke-width:1.2}
+svg text{fill:#0b1f45;stroke:none;font:600 11px Figtree,Arial,sans-serif;text-anchor:middle}
+#dial{transform-origin:100px 100px;animation:spin 90s linear infinite}
+#ndl{transform-origin:100px 100px;animation:sway 9s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sway{0%,100%{transform:rotate(-14deg)}30%{transform:rotate(9deg)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
-.hero > *:not(svg){position:relative;z-index:1}
-.lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3d4d6b}
+.k{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .dot{width:10px;height:10px;border-radius:50%;background:#9aa6bd}
 .dot.live{background:#1f3fff;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.num{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:22px;font-weight:700;font-size:clamp(48px,9vw,120px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.num small{font-size:clamp(14px,1.4vw,18px);font-weight:600;letter-spacing:0;margin-bottom:.6em}
-.tag{font-size:clamp(20px,2.2vw,30px);margin-top:26px;color:#13254a}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:14px 26px;border-radius:999px;background:rgba(255,248,240,.85);color:var(--ink);text-decoration:none;font-size:18px;font-weight:500;min-height:44px;transition:background .2s}
-.btn:hover{background:#fff}
-.stamp{margin-top:20px;font-size:14px;color:#3d4d6b}
-#tall{padding:64px clamp(20px,4vw,48px) 72px;max-width:1240px;margin:0 auto}
-#tall h2{font-weight:600;font-size:clamp(26px,2.6vw,36px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:28px;border-top:2px solid var(--ink)}
-.grid div{padding:22px 20px 22px 0;border-bottom:1px solid rgba(11,31,69,.12)}
-.grid span{display:block;font-size:13px;font-weight:600;color:var(--mute)}
-.grid b{display:block;font-weight:600;font-size:30px;margin-top:6px;font-variant-numeric:tabular-nums}
-.up{color:var(--up)}.down{color:var(--down)}
-.note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:80ch}
+.n{display:flex;align-items:flex-end;gap:10px;margin-top:22px;font-weight:700;font-size:clamp(52px,10vw,128px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.n small{font-size:clamp(14px,1.4vw,18px);font-weight:600;margin-bottom:.6em}
+.d{margin-top:22px;font-size:22px;font-weight:600}
+.up{color:#137a3c}.down{color:#b3261e}
+.s{margin-top:14px;font-size:14px;color:#3d4d6b}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="#"><svg viewBox="0 0 40 40" fill="none" stroke="#0b1f45" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><path d="M20 5l4 15-4 15-4-15z" fill="#0b1f45"/></svg>Sidon Capital</a>
-  <a class="back" href="https://claude.ai/artifact/W4joMDuJ3GvYrdWc95ujNZ">Til hovedsiden</a>
-</header>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+  <g id="dial">
+    <circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="82" stroke-width=".5"/>
+    <g id="tk" stroke-width=".8"></g>
+    <text x="100" y="34">N</text><text x="170" y="104">Ø</text><text x="100" y="174">S</text><text x="30" y="104">V</text>
+    <path d="M100 40 L110 100 L100 160 L90 100Z M40 100 L100 90 L160 100 L100 110Z" fill="rgba(11,31,69,.12)" stroke-width=".8"/>
+  </g>
+  <g id="ndl"><path d="M100 30 L108 100 L92 100Z" fill="#0b1f45"/><path d="M100 170 L108 100 L92 100Z"/><circle cx="100" cy="100" r="5" fill="#fff"/></g>
+</svg>
 
-<section class="hero">
-  <svg class="cmp" viewBox="0 0 200 200" aria-hidden="true">
-    <g class="dial">
-      <circle cx="100" cy="100" r="94" class="r"/><circle cx="100" cy="100" r="82" class="r t"/>
-      <g class="tk"><line x1="100" y1="8" x2="100" y2="18" transform="rotate(0 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(10 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(20 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(30 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(40 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(50 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(60 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(70 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(80 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(90 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(100 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(110 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(120 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(130 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(140 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(150 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(160 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(170 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(180 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(190 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(200 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(210 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(220 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(230 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(240 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(250 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(260 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(270 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(280 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(290 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(300 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(310 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(320 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(330 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(340 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(350 100 100)"/></g>
-      <g class="lb"><text x="100" y="34">N</text><text x="170" y="104">Ø</text><text x="100" y="174">S</text><text x="30" y="104">V</text></g>
-      <path d="M100 40 L110 100 L100 160 L90 100Z M40 100 L100 90 L160 100 L100 110Z" class="st"/>
-      <path d="M100 58 L120 80 L142 100 L120 120 L100 142 L80 120 L58 100 L80 80Z" class="st2"/>
-    </g>
-    <g class="ndl"><path d="M100 30 L108 100 L92 100Z" class="n"/><path d="M100 170 L108 100 L92 100Z" class="s"/><circle cx="100" cy="100" r="5" class="pin"/></g>
-  </svg>
-  <p class="lbl">Porteføljens verdi <i class="dot" id="dot"></i></p>
-  <p class="num"><span id="nav">–</span><small id="ccy">NOK</small></p>
-  <p class="tag">Langsiktig investering, bygget på egen analyse</p>
-  <a class="btn" href="#tall">Verdiutviklingen <span aria-hidden="true">→</span></a>
-  <p class="stamp" id="stamp">Henter data …</p>
-</section>
-
-<section id="tall">
-  <h2>Verdiutviklingen</h2>
-  <div class="grid">
-    <div><span>I dag</span><b id="day">–</b></div>
-    <div><span>Hittil i år</span><b id="ytd">–</b></div>
-    <div><span>Siden start</span><b id="itd">–</b></div>
-    <div><span>S&amp;P 500 siden start</span><b id="spx">–</b></div>
-    <div><span>Total gevinst</span><b id="pnl">–</b></div>
-  </div>
-  <p class="note" id="fx"></p>
-  <p class="note">Verdien oppdateres fra Sidon-terminalen hvert 5. minutt mens markedene er åpne (hverdager 09:00–22:15). Fond prises én gang per dag. Et personlig prosjekt, ikke investeringsråd.</p>
-</section>
+<p class="k">Porteføljens verdi <i class="dot" id="dot"></i></p>
+<p class="n"><span id="nav">–</span><small id="ccy">NOK</small></p>
+<p class="d" id="day"></p>
+<p class="s" id="stamp"></p>
 
 <script>
 {
 const $ = id => document.getElementById(id);
+$('tk').innerHTML = Array.from({length: 36}, (_, i) => `<line x1="100" y1="${i % 3 ? 12 : 8}" x2="100" y2="18" transform="rotate(${i * 10} 100 100)"/>`).join('');
 const fmt = (n, d = 0) => new Intl.NumberFormat('nb-NO', {minimumFractionDigits: d, maximumFractionDigits: d}).format(n);
-const pct = n => (n > 0 ? '+' : '') + fmt(n, 2) + ' %';
 let shown = null, last = null;
 
-function setSigned(id, text, n) {
-  const el = $(id);
-  el.textContent = text;
-  el.className = n > 0 ? 'up' : n < 0 ? 'down' : '';
-}
-
 function countTo(target) {
-  const from = shown ?? target * 0.97, t0 = performance.now(), dur = 1600;
+  const from = shown ?? target * 0.97, t0 = performance.now();
   const step = t => {
-    const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3;
+    const k = Math.min(1, (t - t0) / 1600), e = 1 - (1 - k) ** 3;
     $('nav').textContent = fmt(from + (target - from) * e);
     if (k < 1) requestAnimationFrame(step);
   };
@@ -110,34 +63,23 @@ function countTo(target) {
 
 function stamp() {
   if (!last) return;
-  const asOf = new Date(last.as_of);
-  const live = last.markets_open && (Date.now() - asOf) / 60000 < 15;
+  const t = new Date(last.as_of);
+  const live = last.markets_open && (Date.now() - t) / 60000 < 15;
   $('dot').className = 'dot' + (live ? ' live' : '');
-  const when = asOf.toLocaleString('nb-NO', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo'});
-  $('stamp').textContent = (live ? 'Live · sist oppdatert ' : 'Markedet er stengt · verdi per ') + when;
-}
-
-function render(d) {
-  last = d;
-  countTo(d.nav);
-  $('ccy').textContent = d.currency || '';
-  setSigned('day', pct(d.day_pct) + ' (' + (d.day_abs > 0 ? '+' : '') + fmt(d.day_abs) + ')', d.day_pct);
-  setSigned('ytd', pct(d.ytd_pct), d.ytd_pct);
-  setSigned('itd', pct(d.itd_pct), d.itd_pct);
-  setSigned('spx', pct(d.spx_itd_pct), d.spx_itd_pct);
-  setSigned('pnl', (d.pnl_total > 0 ? '+' : '') + fmt(d.pnl_total) + ' ' + (d.currency || ''), d.pnl_total);
-  $('fx').textContent = d.fx ? 'Beløp i kroner er omregnet med USD/NOK ' + fmt(d.fx, 2) + '. Avkastning i prosent er målt i ' + d.ret_ccy + '.' : '';
-  stamp();
+  $('stamp').textContent = (live ? 'Live · ' : 'Per ') + t.toLocaleString('nb-NO', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo'});
 }
 
 async function load() {
   try {
     const r = await fetch('portfolio-live.json?t=' + Date.now(), {cache: 'no-store'});
-    if (!r.ok) throw new Error(r.status);
-    render(await r.json());
-  } catch (e) {
-    if (!last) $('stamp').textContent = 'Fant ingen data ennå.';
-  }
+    const d = await r.json();
+    last = d;
+    countTo(d.nav);
+    $('ccy').textContent = d.currency || 'NOK';
+    $('day').textContent = 'I dag ' + (d.day_pct > 0 ? '+' : '') + fmt(d.day_pct, 2) + ' %';
+    $('day').className = 'd ' + (d.day_pct > 0 ? 'up' : d.day_pct < 0 ? 'down' : '');
+    stamp();
+  } catch (e) {}
 }
 
 load();
