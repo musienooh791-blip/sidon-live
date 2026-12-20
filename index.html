@@ -4,35 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidon Capital · Live</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b1f45;--mute:#4e5f7f;--accent:#16336e;--bg:#ffffff;--band:#f1f4f9;--up:#137a3c;--down:#b3261e}
+:root{--ink:#0b1f45;--mute:#4e5f7f;--up:#137a3c;--down:#b3261e}
 *{box-sizing:border-box;margin:0;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 'Figtree',Arial,sans-serif}
+body{color:var(--ink);font:17px/1.55 'Figtree',Arial,sans-serif;background:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.wrap{max-width:1100px;margin:0 auto;padding:56px 20px}
-h1{font:400 clamp(28px,3vw,40px)/1.1 'Newsreader',Georgia,serif}
-.sub{color:var(--mute);margin-top:8px}
-.nav{font:400 clamp(56px,10vw,128px)/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;margin-top:40px;font-variant-numeric:tabular-nums}
-.nav small{font:500 clamp(18px,2vw,26px) 'Figtree',sans-serif;color:var(--mute);margin-left:12px}
-.status{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--mute);font-size:15px}
-.dot{width:9px;height:9px;border-radius:50%;background:#9aa6bd}
-.dot.live{background:var(--up);animation:pulse 2s infinite}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,48px);z-index:2}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}
+.brand svg{width:34px;height:34px}
+header a.back{color:var(--ink);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(11,31,69,.35)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;overflow:hidden;
+  background:linear-gradient(180deg,#f3eee6 0%,#f6dcc0 38%,#f2b98a 62%,#c9866a 78%,#3b4a6b 100%)}
+.hero svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:0}
+.hero > *:not(svg){position:relative;z-index:1}
+.lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3d4d6b}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa6bd}
+.dot.live{background:#1f3fff;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:44px;border-top:1px solid rgba(22,51,110,.2)}
-.grid div{padding:20px 20px 20px 0;border-bottom:1px solid rgba(22,51,110,.12)}
-.grid span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.grid b{display:block;font:400 30px/1.2 'Newsreader',Georgia,serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.num{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:22px;font-weight:700;font-size:clamp(48px,9vw,120px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.num small{font-size:clamp(14px,1.4vw,18px);font-weight:600;letter-spacing:0;margin-bottom:.6em}
+.tag{font-size:clamp(20px,2.2vw,30px);margin-top:26px;color:#13254a}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:14px 26px;border-radius:999px;background:rgba(255,248,240,.85);color:var(--ink);text-decoration:none;font-size:18px;font-weight:500;min-height:44px;transition:background .2s}
+.btn:hover{background:#fff}
+.stamp{margin-top:20px;font-size:14px;color:#3d4d6b}
+#tall{padding:64px clamp(20px,4vw,48px) 72px;max-width:1240px;margin:0 auto}
+#tall h2{font-weight:600;font-size:clamp(26px,2.6vw,36px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:28px;border-top:2px solid var(--ink)}
+.grid div{padding:22px 20px 22px 0;border-bottom:1px solid rgba(11,31,69,.12)}
+.grid span{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.grid b{display:block;font-weight:600;font-size:30px;margin-top:6px;font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}
-.note{margin-top:36px;font-size:13.5px;color:var(--mute);max-width:70ch}
+.note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:80ch}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>Sidon Capital · porteføljeverdi</h1>
-  <p class="sub">Oppdateres automatisk fra Sidon-terminalen mens markedene er åpne.</p>
-  <div class="nav"><span id="nav">–</span><small id="ccy"></small></div>
-  <div class="status"><i class="dot" id="dot"></i><span id="stamp">Henter data …</span></div>
+<header>
+  <a class="brand" href="#"><svg viewBox="0 0 40 40" fill="none" stroke="#0b1f45" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><path d="M20 5l4 15-4 15-4-15z" fill="#0b1f45"/></svg>Sidon Capital</a>
+  <a class="back" href="https://claude.ai/artifact/W4joMDuJ3GvYrdWc95ujNZ">Til hovedsiden</a>
+</header>
+
+<section class="hero">
+  <svg class="land" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 L180 120 L300 170 L460 70 L620 180 L760 110 L900 190 L1080 60 L1240 160 L1440 90 V400 H0Z" fill="#b98577" opacity=".55"/>
+    <path d="M0 270 L220 190 L380 250 L560 170 L720 260 L900 200 L1100 270 L1280 190 L1440 240 V400 H0Z" fill="#8a6a72" opacity=".75"/>
+    <path d="M0 330 Q360 300 720 330 T1440 320 V400 H0Z" fill="#46506d"/>
+  </svg>
+  <p class="lbl">Porteføljens verdi <i class="dot" id="dot"></i></p>
+  <p class="num"><span id="nav">–</span><small id="ccy">NOK</small></p>
+  <p class="tag">Langsiktig investering, bygget på egen analyse</p>
+  <a class="btn" href="#tall">Verdiutviklingen <span aria-hidden="true">→</span></a>
+  <p class="stamp" id="stamp">Henter data …</p>
+</section>
+
+<section id="tall">
+  <h2>Verdiutviklingen</h2>
   <div class="grid">
     <div><span>I dag</span><b id="day">–</b></div>
     <div><span>Hittil i år</span><b id="ytd">–</b></div>
@@ -41,9 +67,9 @@ h1{font:400 clamp(28px,3vw,40px)/1.1 'Newsreader',Georgia,serif}
     <div><span>Total gevinst</span><b id="pnl">–</b></div>
   </div>
   <p class="note" id="fx"></p>
-  <p class="note" id="fx"></p>
-  <p class="note">Tallene kommer fra Sidon-terminalen, som henter markedspriser og regner ut verdien. Fond prises én gang per dag. Dette er et personlig prosjekt og ikke investeringsråd.</p>
-</main>
+  <p class="note">Verdien oppdateres fra Sidon-terminalen hvert 5. minutt mens markedene er åpne (hverdager 09:00–22:15). Fond prises én gang per dag. Et personlig prosjekt, ikke investeringsråd.</p>
+</section>
+
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -58,7 +84,7 @@ function setSigned(id, text, n) {
 }
 
 function countTo(target) {
-  const from = shown ?? target, t0 = performance.now(), dur = 1200;
+  const from = shown ?? target * 0.97, t0 = performance.now(), dur = 1600;
   const step = t => {
     const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3;
     $('nav').textContent = fmt(from + (target - from) * e);
@@ -71,8 +97,7 @@ function countTo(target) {
 function stamp() {
   if (!last) return;
   const asOf = new Date(last.as_of);
-  const ageMin = (Date.now() - asOf) / 60000;
-  const live = last.markets_open && ageMin < 15;
+  const live = last.markets_open && (Date.now() - asOf) / 60000 < 15;
   $('dot').className = 'dot' + (live ? ' live' : '');
   const when = asOf.toLocaleString('nb-NO', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo'});
   $('stamp').textContent = (live ? 'Live · sist oppdatert ' : 'Markedet er stengt · verdi per ') + when;
@@ -86,9 +111,8 @@ function render(d) {
   setSigned('ytd', pct(d.ytd_pct), d.ytd_pct);
   setSigned('itd', pct(d.itd_pct), d.itd_pct);
   setSigned('spx', pct(d.spx_itd_pct), d.spx_itd_pct);
-  setSigned('pnl', (d.pnl_total > 0 ? '+' : '') + fmt(d.pnl_total), d.pnl_total);
-  $('fx').textContent = d.fx ? 'Beløp i kroner omregnet til USD/NOK ' + fmt(d.fx, 2) + '. Avkastning i prosent er målt i ' + d.ret_ccy + '.' : '';
-  $('fx').textContent = d.fx ? 'Beløp i kroner omregnet til USD/NOK ' + fmt(d.fx, 2) + '. Avkastning i prosent er målt i ' + d.ret_ccy + '.' : '';
+  setSigned('pnl', (d.pnl_total > 0 ? '+' : '') + fmt(d.pnl_total) + ' ' + (d.currency || ''), d.pnl_total);
+  $('fx').textContent = d.fx ? 'Beløp i kroner er omregnet med USD/NOK ' + fmt(d.fx, 2) + '. Avkastning i prosent er målt i ' + d.ret_ccy + '.' : '';
   stamp();
 }
 
