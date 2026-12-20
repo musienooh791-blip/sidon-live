@@ -40,6 +40,8 @@ h1{font:400 clamp(28px,3vw,40px)/1.1 'Newsreader',Georgia,serif}
     <div><span>S&amp;P 500 siden start</span><b id="spx">–</b></div>
     <div><span>Total gevinst</span><b id="pnl">–</b></div>
   </div>
+  <p class="note" id="fx"></p>
+  <p class="note" id="fx"></p>
   <p class="note">Tallene kommer fra Sidon-terminalen, som henter markedspriser og regner ut verdien. Fond prises én gang per dag. Dette er et personlig prosjekt og ikke investeringsråd.</p>
 </main>
 <script>
@@ -85,6 +87,8 @@ function render(d) {
   setSigned('itd', pct(d.itd_pct), d.itd_pct);
   setSigned('spx', pct(d.spx_itd_pct), d.spx_itd_pct);
   setSigned('pnl', (d.pnl_total > 0 ? '+' : '') + fmt(d.pnl_total), d.pnl_total);
+  $('fx').textContent = d.fx ? 'Beløp i kroner omregnet til USD/NOK ' + fmt(d.fx, 2) + '. Avkastning i prosent er målt i ' + d.ret_ccy + '.' : '';
+  $('fx').textContent = d.fx ? 'Beløp i kroner omregnet til USD/NOK ' + fmt(d.fx, 2) + '. Avkastning i prosent er målt i ' + d.ret_ccy + '.' : '';
   stamp();
 }
 
