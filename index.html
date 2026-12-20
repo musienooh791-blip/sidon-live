@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidon Capital · Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1f45;--mute:#4e5f7f;--accent:#16336e;--bg:#ffffff;--band:#f1f4f9;--up:#137a3c;--down:#b3261e}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Figtree',Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:56px 20px}
+h1{font:400 clamp(28px,3vw,40px)/1.1 'Newsreader',Georgia,serif}
+.sub{color:var(--mute);margin-top:8px}
+.nav{font:400 clamp(56px,10vw,128px)/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;margin-top:40px;font-variant-numeric:tabular-nums}
+.nav small{font:500 clamp(18px,2vw,26px) 'Figtree',sans-serif;color:var(--mute);margin-left:12px}
+.status{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--mute);font-size:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa6bd}
+.dot.live{background:var(--up);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:44px;border-top:1px solid rgba(22,51,110,.2)}
+.grid div{padding:20px 20px 20px 0;border-bottom:1px solid rgba(22,51,110,.12)}
+.grid span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.grid b{display:block;font:400 30px/1.2 'Newsreader',Georgia,serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.note{margin-top:36px;font-size:13.5px;color:var(--mute);max-width:70ch}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Sidon Capital · porteføljeverdi</h1>
+  <p class="sub">Oppdateres automatisk fra Sidon-terminalen mens markedene er åpne.</p>
+  <div class="nav"><span id="nav">–</span><small id="ccy"></small></div>
+  <div class="status"><i class="dot" id="dot"></i><span id="stamp">Henter data …</span></div>
+  <div class="grid">
+    <div><span>I dag</span><b id="day">–</b></div>
+    <div><span>Hittil i år</span><b id="ytd">–</b></div>
+    <div><span>Siden start</span><b id="itd">–</b></div>
+    <div><span>S&amp;P 500 siden start</span><b id="spx">–</b></div>
+    <div><span>Total gevinst</span><b id="pnl">–</b></div>
+  </div>
+  <p class="note">Tallene kommer fra Sidon-terminalen, som henter markedspriser og regner ut verdien. Fond prises én gang per dag. Dette er et personlig prosjekt og ikke investeringsråd.</p>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => new Intl.NumberFormat('nb-NO', {minimumFractionDigits: d, maximumFractionDigits: d}).format(n);
+const pct = n => (n > 0 ? '+' : '') + fmt(n, 2) + ' %';
+let shown = null, last = null;
+
+function setSigned(id, text, n) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = n > 0 ? 'up' : n < 0 ? 'down' : '';
+}
+
+function countTo(target) {
+  const from = shown ?? target, t0 = performance.now(), dur = 1200;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3;
+    $('nav').textContent = fmt(from + (target - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  shown = target;
+}
+
+function stamp() {
+  if (!last) return;
+  const asOf = new Date(last.as_of);
+  const ageMin = (Date.now() - asOf) / 60000;
+  const live = last.markets_open && ageMin < 15;
+  $('dot').className = 'dot' + (live ? ' live' : '');
+  const when = asOf.toLocaleString('nb-NO', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo'});
+  $('stamp').textContent = (live ? 'Live · sist oppdatert ' : 'Markedet er stengt · verdi per ') + when;
+}
+
+function render(d) {
+  last = d;
+  countTo(d.nav);
+  $('ccy').textContent = d.currency || '';
+  setSigned('day', pct(d.day_pct) + ' (' + (d.day_abs > 0 ? '+' : '') + fmt(d.day_abs) + ')', d.day_pct);
+  setSigned('ytd', pct(d.ytd_pct), d.ytd_pct);
+  setSigned('itd', pct(d.itd_pct), d.itd_pct);
+  setSigned('spx', pct(d.spx_itd_pct), d.spx_itd_pct);
+  setSigned('pnl', (d.pnl_total > 0 ? '+' : '') + fmt(d.pnl_total), d.pnl_total);
+  stamp();
+}
+
+async function load() {
+  try {
+    const r = await fetch('portfolio-live.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  } catch (e) {
+    if (!last) $('stamp').textContent = 'Fant ingen data ennå.';
+  }
+}
+
+load();
+setInterval(load, 60000);
+setInterval(stamp, 30000);
+}
+</script>
+</body>
+</html>
