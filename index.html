@@ -15,8 +15,17 @@ header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-
 .brand svg{width:34px;height:34px}
 header a.back{color:var(--ink);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(11,31,69,.35)}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;overflow:hidden;
-  background:linear-gradient(180deg,#f3eee6 0%,#f6dcc0 38%,#f2b98a 62%,#c9866a 78%,#3b4a6b 100%)}
-.hero svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:0}
+  background:linear-gradient(180deg,#f3eee6 0%,#f6dcc0 45%,#f2b98a 80%,#e9a47c 100%)}
+.cmp{position:absolute;left:50%;top:50%;width:min(92vh,92vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;opacity:.17;pointer-events:none}
+.cmp .r{fill:none;stroke:#0b1f45;stroke-width:1.2}.cmp .r.t{stroke-width:.5}
+.cmp .tk line{stroke:#0b1f45;stroke-width:.8}
+.cmp .lb text{fill:#0b1f45;font:600 11px Figtree,Arial,sans-serif;text-anchor:middle}
+.cmp .st{fill:rgba(11,31,69,.12);stroke:#0b1f45;stroke-width:.8}.cmp .st2{fill:none;stroke:#0b1f45;stroke-width:.5}
+.cmp .n{fill:#0b1f45}.cmp .s{fill:none;stroke:#0b1f45;stroke-width:.9}.cmp .pin{fill:#fff;stroke:#0b1f45}
+.cmp .dial{transform-origin:100px 100px;animation:spin 90s linear infinite}
+.cmp .ndl{transform-origin:100px 100px;animation:sway 9s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-14deg)}30%{transform:rotate(9deg)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
 .hero > *:not(svg){position:relative;z-index:1}
 .lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3d4d6b}
 .dot{width:10px;height:10px;border-radius:50%;background:#9aa6bd}
@@ -45,10 +54,15 @@ header a.back{color:var(--ink);font-size:15px;text-decoration:none;border-bottom
 </header>
 
 <section class="hero">
-  <svg class="land" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 210 L180 120 L300 170 L460 70 L620 180 L760 110 L900 190 L1080 60 L1240 160 L1440 90 V400 H0Z" fill="#b98577" opacity=".55"/>
-    <path d="M0 270 L220 190 L380 250 L560 170 L720 260 L900 200 L1100 270 L1280 190 L1440 240 V400 H0Z" fill="#8a6a72" opacity=".75"/>
-    <path d="M0 330 Q360 300 720 330 T1440 320 V400 H0Z" fill="#46506d"/>
+  <svg class="cmp" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="dial">
+      <circle cx="100" cy="100" r="94" class="r"/><circle cx="100" cy="100" r="82" class="r t"/>
+      <g class="tk"><line x1="100" y1="8" x2="100" y2="18" transform="rotate(0 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(10 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(20 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(30 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(40 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(50 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(60 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(70 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(80 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(90 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(100 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(110 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(120 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(130 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(140 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(150 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(160 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(170 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(180 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(190 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(200 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(210 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(220 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(230 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(240 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(250 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(260 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(270 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(280 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(290 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(300 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(310 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(320 100 100)"/><line x1="100" y1="8" x2="100" y2="18" transform="rotate(330 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(340 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(350 100 100)"/></g>
+      <g class="lb"><text x="100" y="34">N</text><text x="170" y="104">Ø</text><text x="100" y="174">S</text><text x="30" y="104">V</text></g>
+      <path d="M100 40 L110 100 L100 160 L90 100Z M40 100 L100 90 L160 100 L100 110Z" class="st"/>
+      <path d="M100 58 L120 80 L142 100 L120 120 L100 142 L80 120 L58 100 L80 80Z" class="st2"/>
+    </g>
+    <g class="ndl"><path d="M100 30 L108 100 L92 100Z" class="n"/><path d="M100 170 L108 100 L92 100Z" class="s"/><circle cx="100" cy="100" r="5" class="pin"/></g>
   </svg>
   <p class="lbl">Porteføljens verdi <i class="dot" id="dot"></i></p>
   <p class="num"><span id="nav">–</span><small id="ccy">NOK</small></p>
